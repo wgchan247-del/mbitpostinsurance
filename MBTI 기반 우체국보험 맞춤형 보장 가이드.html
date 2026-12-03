@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 성향에 딱 맞는 우체국보험 찾기 | MBTI 안심 매칭</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            postRed: {
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              500: '#EF4444',
+              600: '#D92B2B',
+              700: '#B91C1C',
+            },
+            navy: {
+              800: '#1E293B',
+              900: '#0F172A',
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+            }
+          },
+          keyframes: {
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(14px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            softPulse: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '50%': { transform: 'scale(1.03)' },
+            }
+          },
+          animation: {
+            fadeSlideUp: 'fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            softPulse: 'softPulse 2.8s ease-in-out infinite',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    /* 미세한 격자 패턴과 우편 감성 포인트 */
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(217, 43, 43, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 24%, rgba(245, 158, 11, 0.11) 0%, transparent 40%),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.85), rgba(248, 250, 252, 0.96));
+    }
+    .post-stamp-border {
+      background-image: radial-gradient(#E2E8F0 1.25px, transparent 1.25px);
+      background-size: 12px 12px;
+    }
+    .progress-bar-fill {
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-postRed-100 selection:text-postRed-700">
+
+  <!-- 상단 네비게이션 바 -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- 브랜드 로고 영역 -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-postRed-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:bg-postRed-700 transition">
+          우체국
+        </span>
+        <div class="leading-tight">
+          <div class="font-bold text-navy-900 text-sm sm:text-base tracking-tight flex items-center gap-1.5">
+            <span>MBTI 안심 매칭</span>
+            <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">홍보 가이드</span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Korea Post Insurance Lifestyle Guide</p>
+        </div>
+      </a>
+
+      <!-- 데스크탑 메뉴 -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#matcher" class="hover:text-postRed-600 transition">성향 찾기·테스트</a>
+        <a href="#explorer" class="hover:text-postRed-600 transition">16유형 둘러보기</a>
+        <a href="#trust" class="hover:text-postRed-600 transition">우체국보험 강점</a>
+      </nav>
+
+      <!-- 우측 CTA 버튼 -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="openConsultationModal()"
+          class="px-3.5 py-2 sm:px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+          상담 예약 체험
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main id="top" class="flex-1">
+
+    <!-- 1. 히어로 섹션 -->
+    <section class="hero-pattern border-b border-slate-200/70 pt-10 pb-14 sm:pt-14 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-postRed-200 text-postRed-600 text-xs sm:text-sm font-semibold shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-postRed-600 animate-ping"></span>
+              <span>나의 라이프스타일 성향으로 알아보는 안심 컨셉</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-navy-900 tracking-tight leading-[1.22]">
+              성격이 다르면 <br class="hidden sm:inline" />
+              <span class="text-postRed-600">필요한 안심의 모양</span>도 다릅니다
+            </h1>
+
+            <p class="text-slate-600 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              16가지 MBTI 성향이나 4가지 간단 질문으로 나의 일상·미래 준비 스타일을 확인해 보세요.
+              전국 우체국 네트워크와 공익적 신뢰를 바탕으로 한 <strong class="text-navy-800 font-semibold">우체국보험 맞춤 보장 컨셉</strong>을 쉽고 재미있게 제안해 드립니다.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+              <a href="#matcher" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-postRed-600 hover:bg-postRed-700 text-white font-bold text-sm sm:text-base shadow-md shadow-postRed-600/20 transition flex items-center justify-center gap-2">
+                <span>내 MBTI 보장 확인하기</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                onclick="switchTab('quiz'); document.getElementById('matcher').scrollIntoView({ behavior: 'smooth' });"
+                class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
+                4문항 미니 테스트 시작
+              </button>
+            </div>
+
+            <!-- 홍보 안내 고지 배너 -->
+            <div class="pt-2">
+              <div class="inline-flex items-start sm:items-center gap-2 text-left text-xs text-slate-500 bg-white/80 border border-slate-200/90 rounded-xl px-3.5 py-2.5">
+                <svg class="w-4 h-4 text-gold-500 shrink-0 mt-0.5 sm:mt-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                </svg>
+                <span>본 페이지는 MBTI 성향 기반 <strong>홍보용 보장 가이드</strong>이며, 실제 상품명·보장내용·가입가능 여부는 우체국보험 공식 안내 및 약관을 확인해 주세요.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 히어로 우측 프리뷰 카드 -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-5 sm:p-6 relative overflow-hidden">
+              <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-postRed-50 pointer-events-none"></div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-postRed-600 bg-postRed-50 px-3 py-1 rounded-full">
+                  Sample Match · INTJ
+                </span>
+                <span class="text-xs text-slate-400 font-medium">우편 안심 레터</span>
+              </div>
+              <h2 class="text-xl font-extrabold text-navy-900 mb-1">치밀한 미래 설계자</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mb-4">장기적 안정성과 합리적 구조를 중시하는 당신을 위한 건강·노후 균형 플랜</p>
+
+              <div class="space-y-3 bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-700">건강·질병 대비</span>
+                  <span class="text-postRed-600">88점</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full rounded-full bg-postRed-600" style="width: 88%;"></div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs font-semibold pt-1">
+                  <span class="text-slate-700">가족·생활 리스크 대비</span>
+                  <span class="text-navy-800">82점</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full rounded-full bg-navy-800" style="width: 82%;"></div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs font-semibold pt-1">
+                  <span class="text-slate-700">미래·노후 준비</span>
+                  <span class="text-amber-600">94점</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full rounded-full bg-gold-500" style="width: 94%;"></div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span>추천 키워드: #장기플랜 #실속보장 #노후균형</span>
+                <button
+                  type="button"
+                  onclick="selectMBTI('INTJ'); document.getElementById('matcher').scrollIntoView({ behavior: 'smooth' });"
+                  class="font-bold text-postRed-600 hover:underline cursor-pointer">
+                  자세히 보기 →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 인터랙티브 MBTI 선택 / 4문항 미니 퀴즈 & 맞춤 추천 카드 -->
+    <section id="matcher" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 섹션 헤더 및 모드 탭 -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold tracking-wider uppercase text-postRed-600">Step 01 & 02 · Interactive Matcher</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">
+              나만의 MBTI 우체국보험 리포트
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-1">
+              유형을 바로 선택하거나 4가지 질문에 답하면 맞춤 보장 컨셉과 체크리스트가 즉시 생성됩니다.
+            </p>
+          </div>
+
+          <!-- 모드 전환 탭 -->
+          <div class="inline-flex p-1 rounded-2xl bg-slate-200/80 self-start md:self-auto">
+            <button
+              id="tab-select"
+              type="button"
+              onclick="switchTab('select')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-navy-900 shadow-xs">
+              16유형 바로 선택
+            </button>
+            <button
+              id="tab-quiz"
+              type="button"
+              onclick="switchTab('quiz')"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-navy-900">
+              4문항 미니 테스트
+            </button>
+          </div>
+        </div>
+
+        <!-- 입력 패널: 16유형 그리드 선택 -->
+        <div id="panel-select" class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-xs mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-navy-900">MBTI를 선택해 주세요</h3>
+            <span class="text-xs text-slate-500">클릭 시 아래 맞춤 리포트가 업데이트됩니다</span>
+          </div>
+          <div id="mbti-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+            <!-- JS로 16개 MBTI 버튼 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 입력 패널: 4문항 미니 테스트 -->
+        <div id="panel-quiz" class="hidden bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-xs mb-8">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-navy-900">4문항으로 알아보는 나의 안심 성향</h3>
+              <p class="text-xs sm:text-sm text-slate-500">평소 나의 선택과 가장 가까운 보기를 골라보세요.</p>
+            </div>
+            <span id="quiz-progress-text" class="text-xs font-bold px-3 py-1 rounded-full bg-postRed-50 text-postRed-600">
+              0 / 4 선택됨
+            </span>
+          </div>
+
+          <div id="quiz-questions" class="grid md:grid-cols-2 gap-4">
+            <!-- JS로 4문항 렌더링 -->
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p id="quiz-status-msg" class="text-xs sm:text-sm text-slate-500">
+              4문항을 모두 선택하면 MBTI 결과가 자동 계산됩니다.
+            </p>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <button
+                type="button"
+                onclick="resetQuiz()"
+                class="w-1/2 sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                초기화
+              </button>
+              <button
+                type="button"
+                onclick="applyQuizResult()"
+                class="w-1/2 sm:w-auto px-5 py-2.5 rounded-xl bg-postRed-600 hover:bg-postRed-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                결과 확인하기
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 맞춤 우체국보험 추천 결과 카드 -->
+        <div id="result-card-container" class="animate-fadeSlideUp">
+          <!-- JS로 선택된 MBTI 기반 상세 카드 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 16가지 MBTI 한눈에 둘러보기 & 필터 -->
+    <section id="explorer" class="py-14 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold tracking-wider uppercase text-postRed-600">16 Types Explorer</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">
+              16가지 성향별 우체국보험 매칭 한눈에 보기
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-1">
+              가족, 연인, 친구의 MBTI도 비교해 보고 각 유형에 어울리는 보장 컨셉을 살펴보세요.
+            </p>
+          </div>
+
+          <!-- 기질 그룹 필터 버튼 -->
+          <div class="flex flex-wrap gap-1.5" id="group-filters">
+            <button type="button" data-group="ALL" onclick="filterExplorer('ALL')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition cursor-pointer">전체 (16)</button>
+            <button type="button" data-group="NT" onclick="filterExplorer('NT')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">분석·설계형 (NT)</button>
+            <button type="button" data-group="NF" onclick="filterExplorer('NF')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">공감·돌봄형 (NF)</button>
+            <button type="button" data-group="SJ" onclick="filterExplorer('SJ')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">안정·수호형 (SJ)</button>
+            <button type="button" data-group="SP" onclick="filterExplorer('SP')" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">실속·활력형 (SP)</button>
+          </div>
+        </div>
+
+        <div id="explorer-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- JS로 16유형 카드 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 우체국보험 신뢰 & 핵심 가치 섹션 -->
+    <section id="trust" class="py-14 sm:py-20 post-stamp-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold tracking-wider uppercase text-postRed-600">Why Korea Post Insurance</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">
+            왜 많은 분들이 우체국보험을 찾을까요?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            일상 속 가장 가까운 곳에서 만나는 든든한 생활 금융 파트너, 우체국보험의 핵심 가치를 소개합니다.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-postRed-50 text-postRed-600 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900 mb-2">전국 우체국 네트워크 접근성</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              도심부터 농어촌·도서 지역까지 이어진 전국 우체국 창구와 디지털 채널을 통해 언제 어디서든 편리하게 상담과 서비스를 접할 수 있습니다.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900 mb-2">공익적 신뢰성과 안정감</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              국민 생활 안정을 지원하는 공익적 성격을 바탕으로 투명하고 신뢰할 수 있는 금융 서비스를 지향하여 장기적인 안심 설계에 어울립니다.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-navy-900 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900 mb-2">생애주기별 합리적 보장 구성</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              청년·신혼·육아기부터 중장년·시니어까지 삶의 단계와 예산에 맞춰 건강, 상해, 가족보장, 저축·연금 방향을 균형 있게 고민할 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="bg-navy-900 text-slate-300 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-postRed-600 text-white font-extrabold text-xs flex items-center justify-center">우체국</span>
+          <span class="font-bold text-white text-sm sm:text-base">MBTI 기반 우체국보험 홍보 캠페인 가이드</span>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-slate-400">
+          <a href="#matcher" class="hover:text-white transition">보장 매칭</a>
+          <a href="#explorer" class="hover:text-white transition">16유형 보기</a>
+          <button type="button" onclick="openConsultationModal()" class="hover:text-white transition cursor-pointer">상담 예약 체험</button>
+        </div>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        <strong>[안내사항]</strong> 본 웹페이지는 MBTI 성격 유형을 활용해 우체국보험의 주요 보장 영역과 라이프스타일 매칭 아이디어를 재미있게 전달하기 위한 <strong>홍보용 콘텐츠</strong>입니다. 실제 보험상품의 가입 조건, 보장 한도, 면책·감액 사항, 청약 철회 및 해지환급금 등은 우체국보험 공식 상품설명서 및 약관을 반드시 확인하시기 바랍니다.
+      </p>
+      <p class="text-[11px] text-slate-500">
+        © Korea Post Insurance MBTI Guide Demo. All promotional concept contents are for informational &amp; illustrative purposes.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 상담 예약 체험 모달 -->
+  <div id="consultation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-fadeSlideUp relative">
+      <button
+        type="button"
+        onclick="closeConsultationModal()"
+        aria-label="모달 닫기"
+        class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute right-5 top-5 transition cursor-pointer">
+        ✕
+      </button>
+
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-postRed-50 text-postRed-600 mb-2">
+        상담 예약 체험 (시뮬레이션)
+      </span>
+      <h3 id="modal-title" class="text-xl font-extrabold text-navy-900">
+        우체국 창구·온라인 상담 예약 체험
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1">
+        선택한 MBTI 보장 요약과 함께 희망 상담 채널·시간대를 미리 구성해 볼 수 있는 체험 화면입니다.
+      </p>
+
+      <form id="consultation-form" onsubmit="submitConsultation(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">상담 채널 선택</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-2 p-3 rounded-2xl border border-slate-200 hover:border-postRed-500 cursor-pointer text-xs sm:text-sm font-semibold">
+              <input type="radio" name="channel" value="가까운 우체국 창구 방문" checked class="accent-postRed-600" />
+              <span>우체국 창구 방문</span>
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded-2xl border border-slate-200 hover:border-postRed-500 cursor-pointer text-xs sm:text-sm font-semibold">
+              <input type="radio" name="channel" value="온라인·비대면 상담" class="accent-postRed-600" />
+              <span>온라인·비대면 상담</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="consult-region" class="block text-xs font-bold text-slate-700 mb-1.5">희망 지역 또는 지점명</label>
+            <input
+              id="consult-region"
+              type="text"
+              placeholder="예: 수원 팔달우체국 / 온라인"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-postRed-600" />
+          </div>
+          <div>
+            <label for="consult-time" class="block text-xs font-bold text-slate-700 mb-1.5">희망 시간대</label>
+            <select id="consult-time" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-postRed-600">
+              <option value="오전 (09:30 ~ 12:00)">오전 (09:30 ~ 12:00)</option>
+              <option value="오후 이른 시간 (13:00 ~ 15:30)" selected>오후 이른 시간 (13:00 ~ 15:30)</option>
+              <option value="오후 늦은 시간 (15:30 ~ 17:30)">오후 늦은 시간 (15:30 ~ 17:30)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 text-xs text-slate-600">
+          <span class="font-bold text-navy-900">연결된 MBTI 요약:</span>
+          <span id="modal-mbti-summary" class="ml-1"></span>
+        </div>
+
+        <div id="consultation-confirmation" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-900 space-y-1">
+          <!-- 예약 확인 메시지 동적 삽입 -->
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeConsultationModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+            닫기
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-postRed-600 hover:bg-postRed-700 text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer">
+            체험 예약 완료하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 배너 -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-navy-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-slate-700 items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+    <span id="toast-message">복사되었습니다.</span>
+  </div>
+
+  <script>
+    /**
+     * 16가지 MBTI 우체국보험 맞춤형 매칭 데이터
+     * 각 유형별 별칭, 기질 그룹, 라이프스타일·리스크 키워드, 안심 지수 3종,
+     * 추천 우체국보험 보장 컨셉, 맞춤 체크리스트 항목을 정의합니다.
+     */
+    const MBTI_DATA = {
+      INTJ: {
+        name: '치밀한 미래 설계자',
+        group: 'NT',
+        tagline: '장기적 변수까지 내다보며 흔들림 없는 생활·노후 구조를 세우는 전략가',
+        keywords: ['#장기플랜', '#노후준비', '#합리적설계', '#리스크예측'],
+        scores: { health: 88, family: 82, future: 95 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '저축·연금 & 노후 생활 안정 플랜',
+            desc: '시간이 쌓일수록 빛나는 장기 준비 습관에 맞춰 은퇴 이후 현금 흐름과 생활 안정을 차근차근 다지는 방향을 제안합니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '실손·주요 질병 균형 보장',
+            desc: '예기치 못한 입원·치료비로 장기 계획이 흔들리지 않도록 핵심 건강 리스크를 깔끔하게 방어하는 구성입니다.'
+          }
+        ],
+        checklist: [
+          '목표 은퇴 시기와 희망 월 생활비 규모 점검하기',
+          '장기 저축/연금 납입 여력이 무리 없는지 예산표 확인하기',
+          '중대 질환 및 입원비 대비 기본 건강 보장 공백 체크하기'
+        ]
+      },
+      INTP: {
+        name: '핵심만 짚는 분석가',
+        group: 'NT',
+        tagline: '복잡한 조건을 명쾌하게 정리하고 군더더기 없는 실속을 추구하는 탐구자',
+        keywords: ['#군더더기없는보장', '#조건비교', '#실속중심', '#자기주도설계'],
+        scores: { health: 86, family: 76, future: 89 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '실속형 건강·상해 핵심 보장',
+            desc: '중복되고 복잡한 특약보다는 꼭 필요한 병원비·상해 보장을 중심으로 명쾌하게 구성하는 컨셉입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '유연한 자금 운용·생활비 플랜',
+            desc: '연구·창작·프로젝트 등 변화가 잦은 일상 속에서도 비상 자금과 미래 대비를 병행할 수 있도록 돕습니다.'
+          }
+        ],
+        checklist: [
+          '기존 가입 내역과 중복되는 보장 항목 정리하기',
+          '불필요한 부가 특약 대신 핵심 보장 위주로 요약하기',
+          '비상 예비자금과 장기 준비금의 비율 정하기'
+        ]
+      },
+      ENTJ: {
+        name: '목표 지향적 리더',
+        group: 'NT',
+        tagline: '빠른 실행력과 책임감으로 일과 가족의 목표를 주도적으로 이끄는 추진가',
+        keywords: ['#책임감', '#가장·리더보호', '#성장플랜', '#효율중심'],
+        scores: { health: 85, family: 92, future: 91 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '가족사랑·정기/종신 보장 컨셉',
+            desc: '나의 활동력이 곧 가족의 든든한 버팀목이 되는 만큼, 가장·핵심 소득원의 부재나 건강 위기에 대비하는 방향입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '과로·스트레스성 건강 관리 플랜',
+            desc: '바쁜 일정 속에서도 건강검진·질병 보장을 챙겨 오래도록 높은 에너지를 유지할 수 있게 돕습니다.'
+          }
+        ],
+        checklist: [
+          '부양 가족 수 및 고정 지출(주거·교육비) 기준 점검하기',
+          '바쁜 스케줄 속 정기 건강검진 및 질병 보장 확인하기',
+          '목표 자산 달성 시점에 맞춘 보장 리밸런싱 계획 세우기'
+        ]
+      },
+      ENTP: {
+        name: '아이디어 뱅크 모험가',
+        group: 'NT',
+        tagline: '새로운 기회와 도전을 즐기며 유연하게 상황을 돌파하는 재치 있는 기획자',
+        keywords: ['#변화적응', '#상해·활동보장', '#유연성', '#도전정신'],
+        scores: { health: 84, family: 75, future: 85 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '일상 상해·활동 리스크 대비 플랜',
+            desc: '외부 활동과 새로운 시도가 많은 라이프스타일에 맞춰 예기치 못한 부상·사고에 대비하는 컨셉입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '간편·디지털 중심 생활 보장',
+            desc: '복잡한 절차보다 빠르고 직관적인 안내·관리를 선호하는 성향에 어울리는 스마트한 안심 접근입니다.'
+          }
+        ],
+        checklist: [
+          '야외 활동·여행·취미 중 발생할 수 있는 상해 보장 확인하기',
+          '변동 수입 시기에도 유지 가능한 적정 납입선 정하기',
+          '모바일·온라인 조회 및 상담 채널 즐겨찾기 해두기'
+        ]
+      },
+      INFJ: {
+        name: '깊은 울림의 수호자',
+        group: 'NF',
+        tagline: '타인의 마음을 세심히 살피며 조용하지만 단단하게 소중한 사람을 지키는 통찰가',
+        keywords: ['#진심어린배려', '#정서적안정', '#가족케어', '#의미중심'],
+        scores: { health: 90, family: 93, future: 87 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '가족 안심·건강 동반 케어 컨셉',
+            desc: '주변 사람을 먼저 챙기느라 정작 본인의 건강과 휴식을 미루기 쉬운 INFJ를 위한 균형 잡힌 건강·가족 보장입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '마음과 일상의 평온을 지키는 장기 플랜',
+            desc: '불확실성을 줄이고 예측 가능한 안정감을 확보해 심리적 여유를 지켜주는 방향을 제안합니다.'
+          }
+        ],
+        checklist: [
+          '남을 챙기느라 미뤄둔 내 건강검진 및 병원 진료 챙기기',
+          '소중한 가족 구성원의 보장 공백 여부 함께 살펴보기',
+          '심리적 안정감을 주는 무리 없는 월 납입액 설정하기'
+        ]
+      },
+      INFP: {
+        name: '따뜻한 감성 이상가',
+        group: 'NF',
+        tagline: '나만의 가치와 따뜻함을 소중히 여기며 다정한 시선으로 세상을 바라보는 치유자',
+        keywords: ['#가치중심', '#따뜻한돌봄', '#심플보장', '#나다운삶'],
+        scores: { health: 89, family: 84, future: 83 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '부담 줄인 심플 건강·실손 보장',
+            desc: '어렵고 딱딱한 용어보다는 꼭 필요한 안심만 깔끔하게 담아 마음 편히 유지할 수 있는 보장 컨셉입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '반려·가족·소중한 일상 보호 플랜',
+            desc: '일상의 소소한 행복이 갑작스러운 병원비나 사고로 흔들리지 않도록 돕는 따뜻한 안전망입니다.'
+          }
+        ],
+        checklist: [
+          '복잡한 특약 설명을 쉽게 풀어서 핵심만 이해하기',
+          '갑작스러운 통원·입원 시 부담을 덜어주는 보장 확인하기',
+          '나만의 라이프스타일 변화에 맞춰 연 1회 점검하기'
+        ]
+      },
+      ENFJ: {
+        name: '다정한 연결고리 리더',
+        group: 'NF',
+        tagline: '사람들과 조화를 이루며 주변의 성장을 돕고 공동체를 따뜻하게 이끄는 멘토',
+        keywords: ['#사람중심', '#가족화합', '#든든한응원', '#균형설계'],
+        scores: { health: 87, family: 95, future: 86 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '온 가족 생애주기 맞춤 보장 컨셉',
+            desc: '부모님, 배우자, 자녀 등 주변 사람들의 안부를 늘 챙기는 ENFJ를 위한 가족 단위 균형 보장 방향입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '건강·활력 유지 보장 플랜',
+            desc: '대인관계와 활동량이 많은 만큼 스스로의 컨디션과 건강을 지키는 기본기를 탄탄히 다집니다.'
+          }
+        ],
+        checklist: [
+          '부모님·배우자·자녀 등 가족별 보장 현황 한눈에 모아보기',
+          '사람을 만나고 활동하는 과정에서 필요한 건강·상해 대비하기',
+          '가족 대화로 함께 이해하는 안심 목표 공유하기'
+        ]
+      },
+      ENFP: {
+        name: '반짝이는 영감 메이커',
+        group: 'NF',
+        tagline: '긍정 에너지와 호기심으로 일상에 활기를 불어넣는 자유로운 스토리텔러',
+        keywords: ['#긍정에너지', '#활기찬일상', '#유연한대비', '#재미있는이해'],
+        scores: { health: 85, family: 82, future: 80 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '활발한 일상·상해 & 건강 케어 플랜',
+            desc: '새로운 사람과 경험을 찾아 나서는 밝은 에너지가 멈추지 않도록 일상 속 건강·상해 보장을 챙기는 컨셉입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '자동이체·간편 관리 저축 습관',
+            desc: '계획이 수시로 바뀌더라도 자동화된 루틴으로 미래 준비의 씨앗을 꾸준히 심어두는 방향을 제안합니다.'
+          }
+        ],
+        checklist: [
+          '자동이체 등 번거로움을 줄이는 간편 관리 습관 만들기',
+          '활동 반경이 넓을수록 중요한 상해·응급 대비 확인하기',
+          '단기 목표와 장기 안심 목표를 분리해서 생각하기'
+        ]
+      },
+      ISTJ: {
+        name: '원칙과 신뢰의 수호자',
+        group: 'SJ',
+        tagline: '맡은 일을 끝까지 책임지고 규칙과 신용을 중시하는 우체국 감성의 정석파',
+        keywords: ['#공익적신뢰', '#정석설계', '#성실납입', '#변함없는안심'],
+        scores: { health: 91, family: 90, future: 94 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '정석 건강·종신/정기 보장 컨셉',
+            desc: '신뢰와 원칙을 중시하는 ISTJ와 우체국보험의 공익적 안정감이 잘 어우러지는 정통 보장 방향입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '꾸준한 적립·노후 준비 플랜',
+            desc: '한 번 정한 약속을 성실히 지켜나가는 강점을 살려 장기 안정성을 높이는 구성입니다.'
+          }
+        ],
+        checklist: [
+          '가입 증서·보장 내역·만기 일정을 체계적으로 정리하기',
+          '성실 납입에 유리한 적정 보험료 수준 유지 여부 확인하기',
+          '가족에게 비상 시 확인해야 할 보장 정보 공유하기'
+        ]
+      },
+      ISFJ: {
+        name: '세심한 가정의 버팀목',
+        group: 'SJ',
+        tagline: '조용한 헌신과 따뜻한 관찰력으로 가족의 일상을 꼼꼼히 돌보는 실속 수호자',
+        keywords: ['#세심한돌봄', '#가족건강', '#생활밀착', '#안정추구'],
+        scores: { health: 93, family: 94, future: 88 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '생활밀착 건강·가족 돌봄 보장',
+            desc: '가족의 작은 변화까지 놓치지 않는 세심함에 맞춰 질병·입원·가족 건강을 꼼꼼히 챙기는 컨셉입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '가까운 우체국 창구 활용 안심 플랜',
+            desc: '직접 얼굴을 보고 차분히 설명 들을 수 있는 우체국 창구의 친근함을 활용할 수 있는 방향입니다.'
+          }
+        ],
+        checklist: [
+          '가족 구성원별 자주 찾는 진료과 및 건강 이력 점검하기',
+          '갑작스러운 병원비 발생 시 가계 현금흐름 영향 확인하기',
+          '궁금한 사항은 가까운 우체국 창구에서 차분히 문의하기'
+        ]
+      },
+      ESTJ: {
+        name: '체계적인 실행 대장',
+        group: 'SJ',
+        tagline: '현실 감각과 명확한 기준으로 일을 빠르게 정리하고 가족을 이끄는 현실파',
+        keywords: ['#명확한기준', '#현실적대비', '#책임관리', '#탄탄한기반'],
+        scores: { health: 89, family: 92, future: 92 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '명확한 보장 구조 & 가족 리스크 플랜',
+            desc: '모호한 기대보다 분명한 기준과 보장을 선호하는 ESTJ를 위한 체계적인 가족·건강 대비 컨셉입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '생애주기별 자산·보장 점검 루틴',
+            desc: '결혼, 출산, 주택 마련, 은퇴 등 주요 이벤트마다 보장을 점검해 빈틈을 없애는 방향입니다.'
+          }
+        ],
+        checklist: [
+          '보장 금액·기간·특약 조건을 표 형태로 명확히 비교하기',
+          '가구 내 중복 보장 제거 및 핵심 리스크 집중 여부 확인하기',
+          '주요 생애 이벤트 전후 보장 업데이트 일정 잡기'
+        ]
+      },
+      ESFJ: {
+        name: '다정다감 분위기 메이커',
+        group: 'SJ',
+        tagline: '주변 사람들의 안녕을 진심으로 바라며 따뜻한 공감과 실속을 함께 챙기는 조력자',
+        keywords: ['#따뜻한공감', '#가족행복', '#친근한소통', '#생활안정'],
+        scores: { health: 90, family: 95, future: 87 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '가족 행복 지킴이 건강·보장 플랜',
+            desc: '가족과 주변의 웃음을 지키는 것이 가장 큰 보람인 ESFJ에게 어울리는 든든한 생활 보장 컨셉입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '부모님·자녀 세대 연계 안심 가이드',
+            desc: '세대 간 안부를 챙기는 마음을 담아 부모님 건강과 자녀 생활 보장을 함께 살피는 방향입니다.'
+          }
+        ],
+        checklist: [
+          '부모님·자녀 등 챙겨야 할 가족 리스트 업데이트하기',
+          '병문안·간병·입원 등 현실적인 생활 부담 항목 확인하기',
+          '친절하고 쉬운 상담 안내로 궁금증 해소하기'
+        ]
+      },
+      ISTP: {
+        name: '침착한 실전 해결사',
+        group: 'SP',
+        tagline: '상황을 냉철하게 파악하고 필요한 순간에 딱 맞게 움직이는 담백한 실용주의자',
+        keywords: ['#담백한실용', '#위기대응', '#간결함', '#독립적성향'],
+        scores: { health: 85, family: 78, future: 84 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '간결하고 실용적인 상해·건강 플랜',
+            desc: '과장된 약속보다 실제 위기 상황에서 도움이 되는 핵심 보장에 집중하는 실전형 컨셉입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '스스로 관리하기 쉬운 심플 구조',
+            desc: '불필요한 간섭이나 복잡한 절차 없이 핵심만 직관적으로 확인할 수 있는 방향을 제안합니다.'
+          }
+        ],
+        checklist: [
+          '실제 사고·부상·입원 시 체감할 수 있는 보장 범위 확인하기',
+          '불필요하게 길거나 복잡한 구조 대신 핵심만 선별하기',
+          '혼자서도 한눈에 파악할 수 있도록 요약 메모 남기기'
+        ]
+      },
+      ISFP: {
+        name: '온화한 감각주의자',
+        group: 'SP',
+        tagline: '현재의 여유와 자연스러운 조화를 사랑하며 부드러운 온기를 전하는 감성파',
+        keywords: ['#여유로운일상', '#부드러운안심', '#소확행보호', '#자연스러운균형'],
+        scores: { health: 88, family: 83, future: 82 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '소중한 일상을 지키는 부드러운 건강 플랜',
+            desc: '잔잔하고 평화로운 오늘이 갑작스러운 건강 문제로 흐트러지지 않도록 받쳐주는 온화한 보장 컨셉입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '부담 없는 소액·단계별 준비 가이드',
+            desc: '강요나 압박 없이 내 페이스를 지키며 조금씩 안심을 넓혀가는 방식을 추천합니다.'
+          }
+        ],
+        checklist: [
+          '현재 생활비에 부담을 주지 않는 편안한 금액대 확인하기',
+          '계절·환절기 및 일상 속 건강관리 습관과 함께 챙기기',
+          '내 속도대로 천천히 비교하고 결정하기'
+        ]
+      },
+      ESTP: {
+        name: '현장 감각의 액션가',
+        group: 'SP',
+        tagline: '순발력과 대범함으로 현재를 즐기며 위기 앞에서도 당황하지 않는 행동파',
+        keywords: ['#순발력', '#액션·활동성', '#빠른판단', '#현장감각'],
+        scores: { health: 84, family: 80, future: 81 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '활동적인 라이프스타일 상해·건강 대비',
+            desc: '움직임이 많고 현장에서 바로바로 움직이는 ESTP를 위한 상해·질병 기본기 강화 컨셉입니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '미래를 위한 최소한의 안전장치 플랜',
+            desc: '지금 당장의 즐거움도 중요하지만, 먼 훗날을 위한 최소한의 안전벨트 하나는 꼭 매어두는 방향입니다.'
+          }
+        ],
+        checklist: [
+          '활동량 대비 상해·골절·입원 보장 수준 점검하기',
+          '순간적인 판단으로 급하게 가입하기보다 핵심 조건 재확인하기',
+          '미래를 위한 최소한의 안전망(건강·저축) 확보하기'
+        ]
+      },
+      ESFP: {
+        name: '무대 위 활력소',
+        group: 'SP',
+        tagline: '밝은 미소와 친화력으로 주변을 환하게 밝히며 오늘을 즐기는 낙천적 에너지',
+        keywords: ['#밝은에너지', '#함께하는즐거움', '#생활활력', '#친근한안심'],
+        scores: { health: 86, family: 86, future: 81 },
+        concepts: [
+          {
+            badge: '주력 컨셉',
+            title: '즐거운 일상을 지켜주는 활력 건강 플랜',
+            desc: '사람들과 어울리고 일상을 즐기는 밝은 에너지가 이어질 수 있도록 기본 건강·상해를 든든히 받쳐줍니다.'
+          },
+          {
+            badge: '보완 컨셉',
+            title: '가족·친구와 나누는 안심 라이프 가이드',
+            desc: '혼자만의 준비를 넘어 사랑하는 사람들과 함께 오래 건강하게 즐길 수 있는 방향을 제안합니다.'
+          }
+        ],
+        checklist: [
+          '활발한 모임·여행·취미 생활 속 건강 및 상해 체크하기',
+          '어렵게 느껴지는 보장 용어를 쉬운 키워드로 정리하기',
+          '나와 가족의 일상을 지키는 기본 보장부터 차근히 챙기기'
+        ]
+      }
+    };
+
+    // 4문항 미니 퀴즈 데이터 (E/I, S/N, T/F, J/P)
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'EI',
+        dimension: '에너지 방향 (E / I)',
+        question: '휴일이나 여유 시간이 생기면 어떻게 보내는 편인가요?',
+        options: [
+          { label: 'E', text: '사람들을 만나거나 밖으로 나가 활력을 얻어요.' },
+          { label: 'I', text: '혼자만의 조용한 공간에서 재충전하는 게 좋아요.' }
+        ]
+      },
+      {
+        id: 'SN',
+        dimension: '인식 방식 (S / N)',
+        question: '새로운 계획을 세울 때 더 중요하게 보는 것은 무엇인가요?',
+        options: [
+          { label: 'S', text: '당장 눈앞의 현실과 구체적인 사실·경험이에요.' },
+          { label: 'N', text: '앞으로의 가능성과 전체적인 큰 그림·아이디어예요.' }
+        ]
+      },
+      {
+        id: 'TF',
+        dimension: '판단 기준 (T / F)',
+        question: '중요한 결정을 내릴 때 마음이 더 기울는 기준은 무엇인가요?',
+        options: [
+          { label: 'T', text: '합리성, 효율, 객관적인 조건과 기준이 먼저예요.' },
+          { label: 'F', text: '나와 소중한 사람들의 감정, 관계, 배려가 먼저예요.' }
+        ]
+      },
+      {
+        id: 'JP',
+        dimension: '생활 양식 (J / P)',
+        question: '일상과 미래를 준비하는 나의 스타일에 더 가까운 것은?',
+        options: [
+          { label: 'J', text: '미리 틀과 일정을 정해 두고 계획대로 움직여요.' },
+          { label: 'P', text: '상황에 맞춰 유연하게 조율하며 열어두는 편이에요.' }
+        ]
+      }
+    ];
+
+    // 전역 상태
+    let currentMBTI = 'INTJ';
+    let currentGroupFilter = 'ALL';
+    const quizAnswers = { EI: null, SN: null, TF: null, JP: null };
+    // 체크리스트 토글 상태 저장 (MBTI별 체크된 인덱스 배열)
+    const checkedState = {};
+
+    /**
+     * 16개 MBTI 선택 버튼 그리드 렌더링
+     */
+    function renderMBTIGrid() {
+      const grid = document.getElementById('mbti-grid');
+      const types = Object.keys(MBTI_DATA);
+
+      grid.innerHTML = types.map((type) => {
+        const isSelected = type === currentMBTI;
+        const item = MBTI_DATA[type];
+        return `
+          <button
+            type="button"
+            onclick="selectMBTI('${type}')"
+            class="p-3 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between ${
+              isSelected
+                ? 'bg-postRed-600 border-postRed-600 text-white shadow-md shadow-postRed-600/20 scale-[1.02]'
+                : 'bg-slate-50/80 hover:bg-white border-slate-200 hover:border-postRed-400 text-navy-900'
+            }">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-display font-extrabold text-sm tracking-tight">${type}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                isSelected ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-600'
+              }">${item.group}</span>
+            </div>
+            <span class="text-[11px] mt-1.5 line-clamp-1 ${isSelected ? 'text-postRed-50' : 'text-slate-500'}">
+              ${item.name}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 4문항 미니 퀴즈 렌더링
+     */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-questions');
+      container.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+        const selectedVal = quizAnswers[q.id];
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200/90 bg-slate-50/60 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1.5">
+                <span>Q${idx + 1}. ${q.question}</span>
+              </div>
+              <span class="inline-block text-[11px] font-semibold text-navy-800 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full mb-3">
+                ${q.dimension}
+              </span>
+            </div>
+            <div class="space-y-2">
+              ${q.options.map((opt) => {
+                const active = selectedVal === opt.label;
+                return `
+                  <button
+                    type="button"
+                    onclick="chooseQuizOption('${q.id}', '${opt.label}')"
+                    class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer flex items-center gap-2.5 ${
+                      active
+                        ? 'bg-postRed-600 border-postRed-600 text-white shadow-xs'
+                        : 'bg-white hover:bg-postRed-50/60 border-slate-200 text-slate-700'
+                    }">
+                    <span class="w-6 h-6 rounded-lg font-display font-extrabold text-xs flex items-center justify-center shrink-0 ${
+                      active ? 'bg-white text-postRed-600' : 'bg-slate-100 text-navy-900'
+                    }">${opt.label}</span>
+                    <span>${opt.text}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateQuizProgressUI();
+    }
+
+    /**
+     * 퀴즈 보기 선택 핸들러
+     */
+    function chooseQuizOption(dim, label) {
+      quizAnswers[dim] = label;
+      renderQuiz();
+
+      // 4문항 모두 선택 시 자동으로 결과 반영 및 안내
+      const allAnswered = Object.values(quizAnswers).every(Boolean);
+      if (allAnswered) {
+        const calculated = `${quizAnswers.EI}${quizAnswers.SN}${quizAnswers.TF}${quizAnswers.JP}`;
+        selectMBTI(calculated);
+        showToast(`미니 테스트 완료! '${calculated}' 맞춤 리포트를 불러왔어요.`);
+      }
+    }
+
+    /**
+     * 퀴즈 진행률 표시 업데이트
+     */
+    function updateQuizProgressUI() {
+      const count = Object.values(quizAnswers).filter(Boolean).length;
+      const badge = document.getElementById('quiz-progress-text');
+      const status = document.getElementById('quiz-status-msg');
+      badge.textContent = `${count} / 4 선택됨`;
+
+      if (count === 4) {
+        const mbti = `${quizAnswers.EI}${quizAnswers.SN}${quizAnswers.TF}${quizAnswers.JP}`;
+        status.innerHTML = `계산된 성향: <strong class="text-postRed-600 font-bold">${mbti} (${MBTI_DATA[mbti].name})</strong>`;
+      } else {
+        status.textContent = `${4 - count}개 문항을 더 선택하면 MBTI 결과가 계산됩니다.`;
+      }
+    }
+
+    /**
+     * 퀴즈 초기화
+     */
+    function resetQuiz() {
+      quizAnswers.EI = null;
+      quizAnswers.SN = null;
+      quizAnswers.TF = null;
+      quizAnswers.JP = null;
+      renderQuiz();
+      showToast('미니 테스트 선택을 초기화했습니다.');
+    }
+
+    /**
+     * 퀴즈 결과 확인 버튼 클릭 시 처리
+     */
+    function applyQuizResult() {
+      const allAnswered = Object.values(quizAnswers).every(Boolean);
+      if (!allAnswered) {
+        showToast('4개 문항을 모두 선택해 주세요.');
+        return;
+      }
+      const mbti = `${quizAnswers.EI}${quizAnswers.SN}${quizAnswers.TF}${quizAnswers.JP}`;
+      selectMBTI(mbti);
+      document.getElementById('result-card-container').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast(`${mbti} 성향 맞춤 보장이 업데이트되었습니다.`);
+    }
+
+    /**
+     * 탭 전환 (16유형 선택 vs 4문항 미니 테스트)
+     */
+    function switchTab(mode) {
+      const tabSelect = document.getElementById('tab-select');
+      const tabQuiz = document.getElementById('tab-quiz');
+      const panelSelect = document.getElementById('panel-select');
+      const panelQuiz = document.getElementById('panel-quiz');
+
+      if (mode === 'select') {
+        tabSelect.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-navy-900 shadow-xs';
+        tabQuiz.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-navy-900';
+        panelSelect.classList.remove('hidden');
+        panelQuiz.classList.add('hidden');
+      } else {
+        tabQuiz.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-navy-900 shadow-xs';
+        tabSelect.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:text-navy-900';
+        panelQuiz.classList.remove('hidden');
+        panelSelect.classList.add('hidden');
+        renderQuiz();
+      }
+    }
+
+    /**
+     * MBTI 선택 및 전체 UI 동기화
+     */
+    function selectMBTI(type) {
+      if (!MBTI_DATA[type]) return;
+      currentMBTI = type;
+      renderMBTIGrid();
+      renderResultCard();
+      renderExplorerGrid();
+    }
+
+    /**
+     * 맞춤 우체국보험 추천 결과 카드 렌더링
+     */
+    function renderResultCard() {
+      const data = MBTI_DATA[currentMBTI];
+      const container = document.getElementById('result-card-container');
+      const checkedIndices = checkedState[currentMBTI] || [];
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg shadow-slate-200/50 overflow-hidden animate-fadeSlideUp">
+          <!-- 상단 프로필 헤더 -->
+          <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-postRed-700 text-white p-6 sm:p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-xs font-display font-extrabold text-sm tracking-wide">
+                    ${currentMBTI}
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-gold-400/20 text-gold-400 text-xs font-bold border border-gold-400/30">
+                    우체국보험 성향 매칭
+                  </span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                  ${data.name}
+                </h3>
+                <p class="text-slate-200 text-sm sm:text-base max-w-2xl">
+                  ${data.tagline}
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${data.keywords.map((kw) => `
+                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-white/10 text-slate-100">${kw}</span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- 액션 버튼 그룹 -->
+              <div class="flex flex-wrap sm:flex-nowrap lg:flex-col gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="copyResultCard()"
+                  class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white text-navy-900 hover:bg-slate-100 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                  <svg class="w-4 h-4 text-postRed-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>결과 카드 복사하기</span>
+                </button>
+                <a
+                  href="#explorer"
+                  class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition text-center">
+                  다른 MBTI 비교하기
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 본문 2단 그리드: 추천 보장 컨셉 + 안심 지수 & 체크리스트 -->
+          <div class="p-6 sm:p-8 grid lg:grid-cols-12 gap-8">
+            <!-- 좌측: 맞춤 우체국보험 보장 컨셉 -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base sm:text-lg font-extrabold text-navy-900">
+                  추천 우체국보험 보장 컨셉
+                </h4>
+                <span class="text-[11px] text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">홍보 컨셉 제안</span>
+              </div>
+
+              <div class="space-y-4">
+                ${data.concepts.map((c) => `
+                  <div class="p-5 rounded-2xl border border-slate-200/90 bg-slate-50/60 hover:border-postRed-300 transition">
+                    <div class="flex items-center gap-2 mb-1.5">
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                        c.badge === '주력 컨셉'
+                          ? 'bg-postRed-100 text-postRed-700'
+                          : 'bg-navy-900/10 text-navy-800'
+                      }">${c.badge}</span>
+                      <h5 class="font-bold text-navy-900 text-sm sm:text-base">${c.title}</h5>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${c.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- 상담 예약 체험 유도 박스 -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs sm:text-sm font-bold text-navy-900">
+                    ${currentMBTI} 맞춤 컨셉으로 우체국 상담을 체험해 볼까요?
+                  </p>
+                  <p class="text-xs text-slate-600 mt-0.5">
+                    창구 방문 또는 온라인 상담 희망 조건을 미리 구성해 볼 수 있습니다.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="openConsultationModal()"
+                  class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shrink-0 transition cursor-pointer">
+                  상담 예약 체험
+                </button>
+              </div>
+            </div>
+
+            <!-- 우측: 안심 지수 & 보장 밸런스 + 맞춤 체크리스트 -->
+            <div class="lg:col-span-5 space-y-6">
+              <!-- 안심 지수 & 보장 밸런스 -->
+              <div class="p-5 rounded-2xl border border-slate-200/90 bg-white">
+                <h4 class="text-sm sm:text-base font-extrabold text-navy-900 mb-4">
+                  안심 지수 &amp; 보장 밸런스
+                </h4>
+
+                <div class="space-y-3.5">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-slate-700">건강·질병 대비</span>
+                      <span class="text-postRed-600">${data.scores.health} / 100</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div class="h-full rounded-full bg-postRed-600 progress-bar-fill" style="width: ${data.scores.health}%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-slate-700">가족·생활 리스크 대비</span>
+                      <span class="text-navy-800">${data.scores.family} / 100</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div class="h-full rounded-full bg-navy-800 progress-bar-fill" style="width: ${data.scores.family}%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                      <span class="text-slate-700">미래·노후 준비</span>
+                      <span class="text-amber-600">${data.scores.future} / 100</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div class="h-full rounded-full bg-gold-500 progress-bar-fill" style="width: ${data.scores.future}%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 맞춤 보장 체크리스트 -->
+              <div class="p-5 rounded-2xl border border-slate-200/90 bg-slate-50/70">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-sm sm:text-base font-extrabold text-navy-900">
+                    맞춤 보장 체크리스트
+                  </h4>
+                  <span id="checklist-count" class="text-xs font-bold text-postRed-600">
+                    ${checkedIndices.length} / ${data.checklist.length} 완료
+                  </span>
+                </div>
+                <ul class="space-y-2.5">
+                  ${data.checklist.map((item, idx) => {
+                    const isChecked = checkedIndices.includes(idx);
+                    return `
+                      <li>
+                        <button
+                          type="button"
+                          onclick="toggleChecklist(${idx})"
+                          class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer flex items-start gap-2.5 ${
+                            isChecked
+                              ? 'bg-white border-emerald-300 text-slate-500 line-through'
+                              : 'bg-white border-slate-200 hover:border-postRed-300 text-slate-700'
+                          }">
+                          <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold ${
+                            isChecked
+                              ? 'bg-emerald-500 border-emerald-500 text-white'
+                              : 'border-slate-300 text-transparent'
+                          }">✓</span>
+                          <span>${item}</span>
+                        </button>
+                      </li>
+                    `;
+                  }).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * 체크리스트 항목 토글
+     */
+    function toggleChecklist(idx) {
+      if (!checkedState[currentMBTI]) {
+        checkedState[currentMBTI] = [];
+      }
+      const list = checkedState[currentMBTI];
+      const pos = list.indexOf(idx);
+      if (pos > -1) {
+        list.splice(pos, 1);
+      } else {
+        list.push(idx);
+      }
+      renderResultCard();
+    }
+
+    /**
+     * 16유형 둘러보기 섹션 렌더링 및 기질 필터링
+     */
+    function filterExplorer(group) {
+      currentGroupFilter = group;
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const active = btn.dataset.group === group;
+        btn.className = active
+          ? 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition cursor-pointer'
+          : 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+      });
+
+      renderExplorerGrid();
+    }
+
+    function renderExplorerGrid() {
+      const grid = document.getElementById('explorer-grid');
+      const entries = Object.entries(MBTI_DATA).filter(([, val]) => {
+        return currentGroupFilter === 'ALL' || val.group === currentGroupFilter;
+      });
+
+      grid.innerHTML = entries.map(([type, item]) => {
+        const isCurrent = type === currentMBTI;
+        return `
+          <div class="rounded-2xl border p-5 flex flex-col justify-between transition ${
+            isCurrent
+              ? 'border-postRed-500 bg-postRed-50/30 shadow-sm'
+              : 'border-slate-200/90 bg-slate-50/50 hover:bg-white hover:shadow-md'
+          }">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-display font-extrabold text-base text-navy-900">${type}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">
+                  ${item.group}
+                </span>
+              </div>
+              <h3 class="font-bold text-navy-900 text-sm sm:text-base mb-1.5">${item.name}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-2 mb-3">${item.tagline}</p>
+              <div class="p-3 rounded-xl bg-white border border-slate-100 text-xs font-semibold text-postRed-700 mb-4">
+                추천: ${item.concepts[0].title}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectMBTI('${type}'); document.getElementById('result-card-container').scrollIntoView({ behavior: 'smooth', block: 'nearest' });"
+              class="w-full py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                isCurrent
+                  ? 'bg-postRed-600 text-white'
+                  : 'bg-navy-900 hover:bg-navy-800 text-white'
+              }">
+              ${isCurrent ? '현재 선택된 유형' : '이 유형 보장 보기'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 결과 카드 요약 텍스트 클립보드 복사 (execCommand 사용)
+     */
+    function copyResultCard() {
+      const data = MBTI_DATA[currentMBTI];
+      const summary = [
+        `[우체국보험 MBTI 안심 매칭] ${currentMBTI} - ${data.name}`,
+        `한줄평: ${data.tagline}`,
+        `추천 컨셉 1: ${data.concepts[0].title}`,
+        `추천 컨셉 2: ${data.concepts[1].title}`,
+        `안심 지수: 건강 ${data.scores.health}점 / 가족·생활 ${data.scores.family}점 / 미래·노후 ${data.scores.future}점`,
+        `※ 본 내용은 홍보용 가이드이며 실제 보장 내용은 우체국보험 공식 안내를 확인하세요.`
+      ].join('\n');
+
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = summary;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const successful = document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        if (successful) {
+          showToast(`${currentMBTI} 결과 카드 요약이 클립보드에 복사되었습니다!`);
+        } else {
+          showToast('복사 권한을 확인해 주세요.');
+        }
+      } catch (err) {
+        showToast('복사 중 문제가 발생했습니다.');
+      }
+    }
+
+    /**
+     * 상담 예약 체험 모달 열기 / 닫기 / 제출
+     */
+    function openConsultationModal() {
+      const data = MBTI_DATA[currentMBTI];
+      const summaryEl = document.getElementById('modal-mbti-summary');
+      const confirmBox = document.getElementById('consultation-confirmation');
+      summaryEl.textContent = `${currentMBTI} (${data.name}) · ${data.concepts[0].title}`;
+      confirmBox.classList.add('hidden');
+      confirmBox.innerHTML = '';
+
+      const modal = document.getElementById('consultation-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConsultationModal() {
+      const modal = document.getElementById('consultation-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitConsultation(event) {
+      event.preventDefault();
+      const channelInput = document.querySelector('input[name="channel"]:checked');
+      const channel = channelInput ? channelInput.value : '우체국 창구 방문';
+      const region = document.getElementById('consult-region').value.trim() || '가까운 우체국 / 온라인 채널';
+      const timeSlot = document.getElementById('consult-time').value;
+      const data = MBTI_DATA[currentMBTI];
+
+      const confirmBox = document.getElementById('consultation-confirmation');
+      confirmBox.innerHTML = `
+        <p class="font-bold text-emerald-950">✓ 상담 예약 체험 시나리오가 구성되었습니다!</p>
+        <p><strong>성향 매칭:</strong> ${currentMBTI} (${data.name})</p>
+        <p><strong>상담 방식:</strong> ${channel} (${region})</p>
+        <p><strong>희망 시간:</strong> ${timeSlot}</p>
+        <p class="text-[11px] text-emerald-700 pt-1">※ 실제 상담 예약 및 청약 접수는 우체국 공식 창구 또는 공식 채널에서 진행됩니다.</p>
+      `;
+      confirmBox.classList.remove('hidden');
+      showToast('상담 예약 체험이 완료되었습니다.');
+    }
+
+    /**
+     * 하단 토스트 메시지 표시
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // 모달 바깥 영역 클릭 시 닫기 및 ESC 키 지원
+    document.getElementById('consultation-modal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeConsultationModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeConsultationModal();
+      }
+    });
+
+    // 초기 화면 렌더링
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMBTIGrid();
+      renderQuiz();
+      renderResultCard();
+      renderExplorerGrid();
+    });
+  </script>
+</body>
+</html>
