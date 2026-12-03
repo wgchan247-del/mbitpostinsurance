@@ -1488,5 +1488,40 @@
       renderExplorerGrid();
     });
   </script>
+  <!-- 상담 문의 하단 고정 버튼 -->
+<style>
+  .contact-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 9999;
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(6px);
+  }
+  .contact-bar a {
+    flex: 1;
+    text-align: center;
+    padding: 12px 6px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+  }
+  .contact-bar .c-tel { background: #e60012; }
+  .contact-bar .c-sms { background: #2f6fed; }
+  .contact-bar .c-kakao { background: #fee500; color: #191919; }
+  /* 버튼에 가려지지 않도록 페이지 하단 여백 확보 */
+  body { padding-bottom: 76px; }
+</style>
+
+<div class="contact-bar">
+  <a class="c-tel" href="tel:01065156149">전화 상담</a>
+  <a class="c-sms" href="sms:01065156149">문자 상담</a>
+  <a class="c-kakao" href="https://open.kakao.com/o/sJW89OZi" target="_blank" rel="noopener">카카오톡 상담</a>
+</div>
 </body>
 </html>
